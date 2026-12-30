@@ -18,7 +18,7 @@ button{cursor:pointer;background:none;border:0}
 h1{font:800 var(--text-xl)/1 var(--display);letter-spacing:-.02em}
 .head p{color:var(--mute);font-size:var(--text-sm);margin-top:var(--s1)}
 .toggle{display:none;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:var(--text-sm)}
-.days{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin:0 var(--s5) var(--s3);padding:3px;background:var(--soft);border-radius:10px}
+.days{display:grid;grid-template-columns:1.3fr repeat(8,1fr);gap:2px;margin:0 var(--s5) var(--s3);padding:3px;background:var(--soft);border-radius:10px}
 .days button{min-height:46px;border-radius:7px;font-size:var(--text-xs);line-height:1.2;color:var(--mute);padding:0;font-weight:500}
 .days b{display:block;font-size:var(--text-base);font-weight:600;color:var(--ink)}
 .days button:hover{background:#e6e2d7}
@@ -46,11 +46,12 @@ h1{font:800 var(--text-xl)/1 var(--display);letter-spacing:-.02em}
 .row small.maybe,.hours .maybe{color:var(--maybe)}
 .empty{padding:var(--s6) var(--s5);color:var(--mute)}
 .stage{position:relative;min-width:0;min-height:0}
-#map{position:absolute;inset:0;background:#e9ebe8}
+#map{position:absolute;inset:0;isolation:isolate;background:#e9ebe8}
 .views{position:absolute;left:var(--s4);top:var(--s4);display:flex;background:var(--bg);border-radius:9px;box-shadow:var(--shadow);padding:3px;z-index:1}
 .views button{min-height:40px;padding:0 var(--s3);border-radius:7px;font-size:var(--text-sm);font-weight:600}
 .views button:hover{background:var(--soft)}
 .mapfail{position:absolute;left:50%;top:40%;translate:-50%;background:var(--bg);padding:var(--s4);border-radius:8px;max-width:280px}
+.maplibregl-control-container>div{z-index:8}
 .maplibregl-ctrl-group button{width:40px;height:40px}
 .pin{width:32px;height:32px;padding:0;border-radius:50%;background:var(--c);color:var(--fg,#fff);border:2px solid #fff;box-shadow:0 1px 5px rgb(23 41 45/.45);display:grid;place-items:center;font-size:17px}
 .pin:hover{z-index:5}
@@ -101,6 +102,6 @@ h1{font:800 var(--text-xl)/1 var(--display);letter-spacing:-.02em}
   .list h2{padding-inline:var(--s4)}.row{padding-right:var(--s4);padding-left:calc(var(--s4) + 32px)}
   .views{left:var(--s3);top:var(--s3)}.views button{min-height:44px;padding:0 10px}
   .maplibregl-ctrl-top-right{top:60px}
-  .card{left:var(--s2)!important;right:var(--s2);top:auto!important;bottom:var(--s2);width:auto;max-height:62%}
+  .card{left:var(--s2)!important;right:var(--s2);top:auto!important;bottom:28px;width:auto;max-height:62%}
 }
 @media (prefers-reduced-motion:no-preference){.pin,.chips button,.days button,.row{transition:background-color .15s,border-color .15s}}

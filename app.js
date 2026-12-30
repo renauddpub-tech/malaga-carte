@@ -114,7 +114,7 @@ function drawPins() {
   const keep = new Set();
   groups.forEach(g => {
     const solo = g.items.length === 1, p = g.items[0];
-    const key = solo ? `p${p.id}` : `g${g.items.map(i => i.id).join("-")}`;
+    const key = solo ? `p${p.id}` : `g${S.day}:${g.items.map(i => i.id).join("-")}`;
     keep.add(key);
     let m = shown.get(key);
     if (!m) {
@@ -125,7 +125,7 @@ function drawPins() {
         el.innerHTML = `<i class="ph-fill ph-${CATS[p.cat].i}" aria-hidden="true"></i>`;
         el.addEventListener("click", e => { e.stopPropagation(); opener = el; select(p.id, false); });
       } else {
-        const n = g.items.length, cols = g.items.map(i => CATS[i.cat].c).sort();
+        const n = g.items.length, cols = g.items.map(i => isOff(i) ? "#b9bebc" : CATS[i.cat].c).sort();
         el.style.setProperty("--ring", `conic-gradient(${cols.map((c, i) => `${c} ${i / n * 360}deg ${(i + 1) / n * 360}deg`).join(",")})`);
         el.innerHTML = `<span>${n}</span>`; el.title = g.items.map(i => i.n).join("\n"); el.setAttribute("aria-label", `${n} lieux regroupés, zoomer : ${g.items.map(i => i.n).join(", ")}`);
         ll = [g.items.reduce((s, i) => s + i.ll[1], 0) / n, g.items.reduce((s, i) => s + i.ll[0], 0) / n];
