@@ -47,7 +47,7 @@ function showCard(p) {
   const euro = p.p ? `<p class="price" aria-label="Prix : ${p.p.length} sur 3">${p.p}<span aria-hidden="true">${"€".repeat(3 - p.p.length)}</span></p>` : p.t ? `<p class="price">${esc(p.t)}</p>` : "";
   const holiday = c.food && !p.h.every(x => state(x)) ? "Horaires habituels : confirmez pour le 5 au soir et le 6, jour férié." : "";
   el.innerHTML = `<div class="kind">${icon(c)}${c.n}</div>
-    <button type="button" class="close" aria-label="Fermer"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+    <button type="button" class="close" aria-label="Fermer"><span aria-hidden="true">×</span></button>
     <h2 id="cardTitle"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.n)}</a></h2>
     <p class="addr">${esc(p.a)}</p>${euro}
     <p class="desc">${esc(p.d)}</p>
@@ -96,6 +96,7 @@ try {
   view("centre", 0);
   const slow = setTimeout(() => { $("#mapfail").hidden = false; }, 15000);
   map.once("load", () => { clearTimeout(slow); $("#mapfail").hidden = true; });
+  map.on("style.load", () => map.getStyle().layers.forEach(l => { if (l.type === "symbol" && l["source-layer"] === "water_name") map.setLayoutProperty(l.id, "visibility", "none"); }));
   map.on("move", placeCard);
   map.on("moveend", drawPins);
   map.on("click", closeCard);
