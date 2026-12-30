@@ -3,9 +3,11 @@ const DAYS = [["sam.", 2], ["dim.", 3], ["lun.", 4], ["mar.", 5], ["mer.", 6], [
 const F = "fermé", Q = "à confirmer";
 const h = (all, ex = {}) => DAYS.map((_, i) => (i in ex ? ex[i] : all));
 const LIBRE = "accès libre";
+const N = "rien ce jour-là";
 
 const CATS = {
   fetes: { n: "Fêtes de saison", i: "star", c: "#c2185b" },
+  spectacle: { n: "Spectacles, concerts et sport", i: "ticket", c: "#2f36d6" },
   monument: { n: "Monuments", i: "castle-turret", c: "#7a4b2b" },
   musee: { n: "Musées", i: "palette", c: "#6d3fb0" },
   quartier: { n: "Marché, rues et street art", i: "storefront", c: "#8a6500" },
@@ -25,10 +27,10 @@ const add = (cat, n, ll, o) => P.push({ cat, n, ll, ...o });
 
 /* ---------- Fêtes ---------- */
 add("fetes", "Cavalcade des Rois mages", [36.7203, -4.4143], {
-  a: "Départ de l'Ayuntamiento, puis Paseo del Parque et Alameda",
+  a: "Ayuntamiento, Paseo del Parque, Alameda Principal, Puente de Tetuán, Puente de la Esperanza, Atarazanas, Puerta del Mar, Cortina del Muelle, cathédrale",
   d: "Le grand soir des fêtes espagnoles : les Rois mages défilent en char et lancent des bonbons à la foule.",
   h: h("pas de défilé", { 3: "départ à 18 h" }), t: "Gratuit",
-  note: "Rassemblement dès 17 h 30 à l'Ayuntamiento. Rues coupées dans le centre : prévoyez de circuler à pied.",
+  note: "Rassemblement dès 17 h 30 à l'Ayuntamiento. Le cortège passe deux fois sur l'Alameda et finit par une Épiphanie vivante sur les marches de la cathédrale. Rues coupées dans le centre : prévoyez de circuler à pied.",
   f: "En Espagne, ce sont les Rois mages qui apportent les cadeaux, dans la nuit du 5 au 6 janvier.",
   u: "https://www.malagahoy.es/malaga/cabalgata-reyes-magos-malaga-2027-horario-recorrido_0_2008806815.html" });
 add("fetes", "Illuminations de la Calle Larios", [36.71967, -4.4216], {
@@ -48,6 +50,82 @@ add("fetes", "Le Jardin d'Oz, parcours lumineux", [36.7619, -4.4262], {
   h: ["entrées 18 h 30–21 h 30", "entrées 18 h 30–21 h 30", "entrées 18 h 30–21 h 30", "entrées 18 h 30–21 h 30", "entrées 18 h 30–21 h 30", "terminé", "terminé", "terminé"],
   t: "Billet distinct du jardin, demi-tarif le 6", note: "Vérifiez les créneaux du soir choisi avant de monter : le jardin est au nord de la ville.",
   u: "https://tripslacosta.com/actividades/jardin-botanico-la-concepcion-malaga/" });
+
+/* Autres rendez-vous de Noël et des Rois */
+const PROG = "https://www.malaga.eu/export/sites/malagaeu/navidad/.galleries/DOCUMENTOS-Navidad/PROGRAMA-DE-NAVIDAD-2026-27.pdf";
+const DISTR = "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/180559/COMUNICADO.pdf";
+add("fetes", "Cortège du Héraut royal", [36.7207, -4.4166], {
+  a: "Départ de l'Alcazaba, arrivée à l'ancien hôpital San Julián", d: "Le messager des Rois mages traverse le centre à pied pour annoncer leur arrivée.",
+  h: h(N, { 0: "départ à 17 h 30" }), t: "Gratuit", u: PROG });
+add("fetes", "Facteur royal, Plaza de la Constitución", [36.72106, -4.422], {
+  a: "Plaza de la Constitución", d: "Le facteur des Rois mages reçoit les lettres des enfants au cœur de la vieille ville.",
+  h: h(N, { 0: "19 h–20 h", 1: "19 h–20 h", 2: "19 h–20 h" }), t: "Gratuit", u: PROG });
+add("fetes", "Spectacles en plein air, Eduardo Ocón", [36.71932, -4.41552], {
+  a: "Recinto Eduardo Ocón, Paseo del Parque", d: "Un spectacle familial par jour dans l'auditorium du parc : magie le 2, « Un rey muy poco mágico » le 3, « La mirada de Lino », inspiré de Picasso, le 4.",
+  h: h(N, { 0: "12 h, magie", 1: "12 h, théâtre", 2: "12 h, théâtre" }), t: "Gratuit", note: "En espagnol. Le spectacle de magie est le plus simple à suivre sans parler la langue.",
+  u: "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/180539/COMUNICADO.pdf" });
+add("fetes", "Crèche municipale", [36.72014, -4.41493], {
+  a: "Patio de l'Ayuntamiento, Avenida de Cervantes 4", d: "Plus de 400 figurines dans le patio de l'hôtel de ville.",
+  h: ["10 h–14 h, 17 h–21 h", "10 h–14 h, 17 h–21 h", "10 h–14 h, 17 h–21 h", "10 h–14 h, 17 h–21 h", "10 h–14 h, 17 h–21 h", "terminé", "terminé", "terminé"], t: "Gratuit",
+  note: "Le soir du 5, la cavalcade part d'ici : passez plutôt le matin.", u: "https://www.malagahoy.es/malaga/belen-municipal-ayuntamiento-malaga_0_2008656721.html" });
+add("fetes", "Crèche en pâte à modeler", [36.71718, -4.42317], {
+  a: "Archivo Municipal, Alameda Principal 23", d: "Une crèche entièrement modelée en plastiline. Le facteur royal y passe aussi les 3 et 4 janvier, de 18 h à 21 h.",
+  h: ["11 h–14 h, 18 h–21 h", "11 h–14 h, 18 h–21 h", "11 h–14 h, 18 h–21 h", "11 h–14 h", "terminé", "terminé", "terminé", "terminé"], t: "Gratuit",
+  u: "https://www.malaga.eu/la-ciudad/agenda/detalle-actividad/index.html?id=150168" });
+add("fetes", "Défilé des Rois du quartier Centro", [36.72668, -4.41565], {
+  a: "Calle Altozano, Lagunillas, Compás de la Victoria", d: "Un défilé de quartier en journée, bien plus intime que la grande cavalcade, à deux pas de la Plaza de la Merced.",
+  h: h("pas de défilé", { 1: "11 h–17 h" }), t: "Gratuit", u: DISTR });
+add("fetes", "Grande cavalcade de l'Est", [36.72374, -4.34572], {
+  a: "Départ Carretera de Olías 76, puis Avenida Juan Sebastián Elcano et Pintor Sorolla", d: "Cinq kilomètres le long des quartiers de plage, avec une fanfare d'environ 80 musiciens.",
+  h: h("pas de défilé", { 2: "17 h, arrivée vers 20 h" }), t: "Gratuit", note: "Pas besoin d'aller au départ : le cortège traverse Pedregalejo et finit à l'église San Miguel de Miramar.", u: DISTR });
+add("fetes", "Cavalcade de Cruz del Humilladero", [36.71323, -4.44334], {
+  a: "Départ Calle Fernández Fermina", d: "Les Rois mages arrivent en hélicoptère, puis défilent en lançant plus de 10 000 kg de bonbons et de cadeaux.",
+  h: h("pas de défilé", { 2: "à partir de 17 h" }), t: "Gratuit", u: DISTR });
+
+/* ---------- Spectacles, concerts et sport ---------- */
+add("spectacle", "Teatro Cervantes", [36.72468, -4.41827], {
+  a: "Calle Ramos Marín", d: "Le grand théâtre à l'italienne de la ville. Ballet, musique de film en version symphonique, puis ouverture du Festival de théâtre.",
+  h: [N, "20 h, concert du Nouvel An (complet)", "17 h, Viaje a Oz (famille)", "12 h, Viaje a Oz (famille)", "16 h 30 et 19 h 30, Casse-Noisette (Ballet de Kiev)", "20 h, John Williams et Hans Zimmer (orchestre)", "20 h, 53 domingos (théâtre)", "20 h, 53 domingos (théâtre)"],
+  t: "Oz 15 €, ballet 18 à 54 €, orchestre 22 à 75 €, théâtre 12 à 36 €", note: "Le ballet et l'orchestre se suivent sans parler espagnol. Achetez sur le site du théâtre : la revente est bien plus chère.",
+  u: "https://www.teatrocervantes.com/es/" });
+add("spectacle", "Teatro Echegaray", [36.72147, -4.41929], {
+  a: "Calle Echegaray 6", d: "Une petite salle du centre. Création de la pièce « Me volví para mirarla » pour le Festival de théâtre.",
+  h: h(N, { 6: "20 h", 7: "20 h" }), t: "24 €", note: "En espagnol.",
+  u: "https://malagadecultura.com/2026/12/21/el-festival-de-teatro-de-malaga-premiara-a-leonardo-sbaraglia-y-blanca-portillo/" });
+add("spectacle", "Teatro del Soho", [36.71621, -4.42189], {
+  a: "Calle Córdoba 13", d: "Théâtre, hommage au groupe Mecano, puis deux soirées de flamenco avec le chanteur Rancapino Chico et le danseur Farru, accompagné de Duquende.",
+  h: ["19 h, Mujer en cinta de correr sobre fondo negro (théâtre)", N, "17 h et 20 h, Hija de la Luna (Mecano)", N, N, N, "20 h, Rancapino Chico (flamenco)", "20 h, Farru et Duquende (flamenco)"],
+  t: "Mecano dès 25 €, flamenco dès 22,50 €", u: "https://teatrodelsoho.com/evento/flamenco-en-el-soho-2027/" });
+add("spectacle", "Candlelight au musée Thyssen", [36.72135, -4.42312], {
+  a: "Musée Carmen Thyssen, Calle Compañía 10", d: "Des concerts à la bougie dans un palais du centre, après la fermeture du musée.",
+  h: h(N, { 6: "20 h 30, Hans Zimmer ; 22 h 15, Michael Jackson", 7: "20 h 30, Mecano ; 22 h 15, Hans Zimmer" }), t: "Dès 28 €", note: "Le prix varie selon la rangée. Réservation en ligne sur Fever.",
+  u: "https://conciertosmalaga.com/noticias/conciertos-candlelight-navidad-malaga-2026-fechas-recintos-entradas" });
+add("spectacle", "Candlelight à la Sala María Cristina", [36.72447, -4.42301], {
+  a: "Calle Marqués de Valdecañas 2", d: "Un quatuor à cordes à la lueur des bougies, dans une salle de concert historique. Une heure de musique.",
+  h: h(N, { 7: "17 h 45, Coldplay et Imagine Dragons ; 19 h 45, Queen vs ABBA" }), t: "Dès 14 €", u: "https://feverup.com/m/555765/fr" });
+add("spectacle", "Teatro Flamenco Málaga", [36.72243, -4.42126], {
+  a: "Calle Lazcano 5", d: "Chant, guitare et danse flamenca dans une petite salle à lustres et boiseries. Le spectacle dure une heure.",
+  h: h("17 h, 18 h 30 et 20 h", { 0: "17 h, 18 h 30, 20 h et 21 h 30", 6: "17 h, 18 h 30, 20 h et 21 h 30", 7: "17 h, 18 h 30, 20 h et 21 h 30" }), t: "Environ 32 €", note: "Placement par ordre d'arrivée : venez 20 minutes avant.",
+  u: "https://teatroflamencomalaga.com/fr" });
+add("spectacle", "Kelipé, centre de flamenco", [36.72082, -4.42468], {
+  a: "Calle Muro de Puerta Nueva 10", d: "Un tablao tenu par des artistes, en petit comité.",
+  h: h("20 h", { 2: N, 3: N }), t: "Dès 28 €", note: "Confirmez la séance du 6 janvier, jour férié.", u: "https://tripslacosta.com/actividades/kelipe-flamenco-malaga/" });
+const LIVE = "https://conciertosmalaga.com/conciertos-en-malaga/enero-2027";
+add("spectacle", "La Cochera Cabaret", [36.69224, -4.45101], {
+  a: "Avenida de los Guindos 19", d: "Une salle de concert et de cabaret. Le blues rock de Guadalupe Plata le vendredi, la pop de Sr. Chinarro le samedi.",
+  h: h(N, { 6: "21 h, Guadalupe Plata", 7: "21 h, Sr. Chinarro" }), t: "15 € le 8, 18 € le 9", u: LIVE });
+add("spectacle", "Sala París 15", [36.70471, -4.47649], {
+  a: "Calle La Orotava 25", d: "La grande salle de concert de la zone industrielle. Rock indé avec Rufus T. Firefly, musique urbaine avec Funzo.",
+  h: h(N, { 6: "21 h, Rufus T. Firefly", 7: "portes 20 h 30, Funzo à 21 h 30" }), t: "22,73 € le 8, 26 € le 9", note: "Loin du centre : prévoyez un taxi pour le retour.", u: LIVE });
+add("spectacle", "La Trinchera", [36.70139, -4.46765], {
+  a: "Calle Parauta 25", d: "Une salle de concert intime : Javi Crespo le vendredi, El Último Tributo le samedi.",
+  h: h(N, { 6: "21 h, Javi Crespo", 7: "21 h, El Último Tributo" }), t: "Dès 20,99 € le 8", u: LIVE });
+add("spectacle", "Basket : Unicaja, Bilbao", [36.68215, -4.45957], {
+  a: "Palacio Martín Carpena, Calle Miguel de Mérida Nicolich 2", d: "Le club de basket de Málaga reçoit Surne Bilbao dans sa salle.",
+  h: h("pas de match", { 0: "19 h 30" }), t: "Payant", u: "https://venta.unicajabaloncesto.com/es/proximos-partidos" });
+add("spectacle", "Football : Málaga CF, Elche", [36.7342, -4.4266], {
+  a: "Stade La Rosaleda, Paseo de Martiricos", d: "Un match de Liga dans le stade de la ville, au bord du Guadalmedina.",
+  h: h("pas de match", { 1: "18 h 30" }), t: "Environ 45 € et plus en revente", note: "Regardez d'abord la billetterie officielle du club.", u: "https://www.malagahoy.es/malaga_cf/horarios-tv-jornada-18-primera_0_2008668847.html" });
 
 /* ---------- Monuments ---------- */
 add("monument", "Alcazaba", [36.72102, -4.41593], {
@@ -72,22 +150,27 @@ add("monument", "Cathédrale de l'Incarnation", [36.72018, -4.41941], {
 
 /* ---------- Musées ---------- */
 add("musee", "Musée Picasso", [36.72146, -4.41809], {
+  e: "Munch et Picasso.",
   a: "Calle San Agustín 8", d: "Le parcours complet de l'artiste, des débuts aux dernières années, dans le palais de Buenavista.",
   h: h("10 h–18 h", { 3: "10 h–15 h", 4: F }), t: "13 €", note: "Gratuit les deux dernières heures du dimanche.",
   f: "Picasso est né à Málaga en 1881, à quelques rues de là.",
   u: "https://www.museopicassomalaga.org/visita" });
 add("musee", "Maison natale de Picasso", [36.72409, -4.41754], {
+  e: "Picasso, la propagande et l'engagement politique.",
   a: "Plaza de la Merced 15", d: "L'appartement où Picasso est né, avec des souvenirs de famille et des œuvres sur papier.",
   h: h("9 h 30–20 h"), t: "Payant, gratuit le dimanche dès 16 h", note: "L'un des rares musées ouverts le 6 janvier. Horaires du mardi 5 à confirmer." });
 add("musee", "Musée Carmen Thyssen", [36.7216, -4.42289], {
+  e: "« ¡Olé! » et le sculpteur Julio González.",
   a: "Calle Compañía 10", d: "La peinture espagnole et andalouse du XIXe siècle, dans un palais du centre historique.",
   h: h("10 h–20 h", { 2: F, 3: "10 h–18 h", 4: F }), t: "12 €", note: "Gratuit le dimanche dès 16 h." });
 add("musee", "Centre Pompidou Málaga", [36.71904, -4.41325], {
+  e: "« To Open Eyes » et « A ras de suelo ».",
   a: "Pasaje Doctor Carrillo Casaux", d: "L'art moderne et contemporain sous un cube de verre multicolore, posé sur le port.",
   h: h("9 h 30–20 h"), t: "7 à 9 €", note: "Fermé le mardi en temps normal, mais ouvert les veilles de fête et jours fériés. Gratuit le dimanche dès 16 h.",
   f: "C'est la première antenne du Centre Pompidou ouverte hors de France.",
   u: "https://centrepompidou-malaga.eu/visita/" });
 add("musee", "Musée de Málaga", [36.71997, -4.41716], {
+  e: "« Sombra y Cloro ».",
   a: "Palacio de la Aduana, Plaza de la Aduana", d: "Archéologie et beaux-arts dans l'ancien palais des douanes. Un bon refuge en cas de pluie.",
   h: ["9 h–21 h", "9 h–15 h", F, "9 h–21 h", F, "9 h–21 h", "9 h–21 h", "9 h–21 h"], t: "Gratuit pour les citoyens de l'UE", note: "Pensez à une pièce d'identité." });
 add("musee", "Musée de l'automobile et de la mode", [36.69983, -4.43849], {
@@ -103,10 +186,15 @@ add("musee", "Musée Jorge Rando", [36.72667, -4.42371], {
   h: ["10 h–14 h", F, "10 h–14 h, 16 h–20 h", "10 h–14 h", F, "10 h–14 h, 16 h–20 h", "10 h–14 h, 16 h–20 h", "10 h–14 h"], t: "Gratuit",
   u: "https://museojorgerando.org/es/visita" });
 add("musee", "MUCAC La Coracha (ex-CAC)", [36.72155, -4.41276], {
+  e: "« La Fiesta », les Verdiales et « Mediterráneo ».",
   a: "Paseo de Reding 1", d: "Le centre d'art contemporain de la ville, dans son site encore ouvert.",
   h: h("10 h–20 h", { 2: F, 4: Q }), t: "Gratuit",
   note: "Le CAC a changé de nom. Son bâtiment de la Calle Alemania, dans le Soho, est fermé temporairement.",
   u: "https://mucacmalaga.eu/exposiciones/mediterraneo-continente-sin-tierra/" });
+
+add("musee", "La Térmica", [36.69005, -4.44515], {
+  e: "« Fulgor y Delirio », le corps et le désir vus par le photographe Eugenio Recuenco.", a: "Avenida de los Guindos 48", d: "Un centre culturel de l'ouest de la ville, près de la mer.",
+  h: h("10 h–14 h, 16 h–20 h", { 0: "10 h–15 h", 1: "10 h–15 h", 4: "10 h–15 h", 7: "10 h–15 h" }), t: "Gratuit", note: "Horaires de l'exposition. Le 6 janvier suit l'horaire des jours fériés : à confirmer.", u: "https://latermicamalaga.com/eugenio-recuenco-fulgor-y-delirio/" });
 
 /* ---------- Quartiers ---------- */
 add("quartier", "Marché central d'Atarazanas", [36.71843, -4.42406], {

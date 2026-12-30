@@ -1,11 +1,11 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-P.forEach((p, i) => { p.id = i; p.key = plain([p.n, p.a, CATS[p.cat].n].join(" ")); });
+P.forEach((p, i) => { p.id = i; p.key = plain([p.n, p.a, p.d, p.e || "", ...p.h, CATS[p.cat].n].join(" ")); p.h = p.h.map(x => x.replace(/(\d) h(?: (?=\d))?/g, m => m.replace(/ /g, "\u00a0"))); });
 const S = { day: null, cats: new Set(), q: "", sel: null };
 const small = matchMedia("(max-width:820px)");
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
-const state = v => v === F || v === "terminé" || v === "pas de défilé" ? "no" : v === Q || v === "fermeture probable" ? "maybe" : "";
+const state = v => v === F || v === "terminé" || v === N || /^pas de /.test(v) ? "no" : v === Q || v === "fermeture probable" ? "maybe" : "";
 const colors = c => `--c:${c.c}${c.dark ? ";--fg:#2b2100" : ""}`;
 const icon = c => `<span class="ico" style="${colors(c)}"><i class="ph-fill ph-${c.i}" aria-hidden="true"></i></span>`;
 const visible = () => P.filter(p => (!S.cats.size || S.cats.has(p.cat)) && (!S.q || p.key.includes(S.q)));
@@ -24,7 +24,7 @@ function drawList() {
   const v = visible();
   const dayName = S.day === null ? "" : `${["samedi", "dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][S.day]} ${DAYS[S.day][1]} janvier`;
   const closed = v.filter(isOff).length;
-  $("#status").textContent = `${v.length} lieu${v.length > 1 ? "x" : ""}` + (dayName ? `, dont ${closed} fermé${closed > 1 ? "s" : ""} ou terminé${closed > 1 ? "s" : ""} le ${dayName} (en gris sur la carte)` : ". Choisissez un jour pour voir ce qui est ouvert.");
+  $("#status").textContent = `${v.length} lieu${v.length > 1 ? "x" : ""}` + (dayName ? `, dont ${closed} fermé${closed > 1 ? "s" : ""} ou sans rendez-vous le ${dayName} (en gris sur la carte)` : ". Choisissez un jour pour voir ce qui est ouvert.");
   $("#list").innerHTML = v.length ? Object.entries(CATS).map(([k, c]) => {
     const r = v.filter(p => p.cat === k);
     return r.length ? `<section><h2>${icon(c)}${c.n}</h2>${r.map(p => {
@@ -50,7 +50,7 @@ function showCard(p) {
     <button type="button" class="close" aria-label="Fermer"><span aria-hidden="true">×</span></button>
     <h2 id="cardTitle"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.n)}</a></h2>
     <p class="addr">${esc(p.a)}</p>${euro}
-    <p class="desc">${esc(p.d)}</p>
+    <p class="desc">${esc(p.d)}</p>${p.e ? `\n    <p class="desc"><b>Expositions du moment :</b> ${esc(p.e)}</p>` : ""}
     <h3><i class="ph-fill ph-clock" aria-hidden="true"></i>Horaires</h3>${hoursTable(p)}
     ${[p.note, holiday].filter(Boolean).map(n => `<p class="note">${esc(n)}</p>`).join("")}
     ${p.f ? `<div class="fact"><b><i class="ph-fill ph-lightbulb" aria-hidden="true"></i>Le saviez-vous ?</b>${esc(p.f)}</div>` : ""}
